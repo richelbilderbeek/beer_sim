@@ -75,3 +75,6 @@ wordlist
 yaml
 yml
 Ångström
+Devlog
+devlog
+yummie
