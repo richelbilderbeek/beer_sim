@@ -4,6 +4,8 @@
 The first piece of proof of each requirement that is done
 links to its test, which has the documentation '/// Tests R1.2: ...'.
 Screenshots and GitHub issues are kept.
+A requirement without a test is left as it is:
+the tests check that only requirements that cannot be tested have none.
 
 Usage, from the root folder of the repository:
 
@@ -40,7 +42,8 @@ def update_row(line, tests):
         return line
     requirement_id, text, proof = match.groups()
     if requirement_id not in tests:
-        sys.exit(f"{requirement_id} is done, but has no test")
+        print(f"{requirement_id} is done, but has no test")
+        return line
     other_links = [
         link
         for link in re.findall(r"\]\(([^)]*)\)", proof)

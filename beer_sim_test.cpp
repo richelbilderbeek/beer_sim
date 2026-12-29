@@ -21,7 +21,7 @@ const QString foam_text{"Yummie!\nBeer with foam!"};
 const QString no_foam_text{"Yuck! Beer\nwithout foam!"};
 
 /// Read a file in the repository, found from the current folder
-QString read(const QString& filename)
+QByteArray read_bytes(const QString& filename)
 {
   QDir folder{QDir::current()};
   while (!folder.exists("docs/requirements.md"))
@@ -29,12 +29,15 @@ QString read(const QString& filename)
     if (!folder.cdUp()) throw std::runtime_error("Run in the repository");
   }
   QFile file{folder.filePath(filename)};
-  if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+  if (!file.open(QIODevice::ReadOnly))
   {
     throw std::runtime_error("Cannot read " + filename.toStdString());
   }
-  return QString::fromUtf8(file.readAll());
+  return file.readAll();
 }
+
+/// Read a text file in the repository
+QString read(const QString& filename) { return QString::fromUtf8(read_bytes(filename)); }
 
 /// A row in a table of requirements
 struct requirement
@@ -76,6 +79,10 @@ QStringList read_headings()
 {
   return find_all(read("docs/requirements.md"), "^## (.*)$");
 }
+
+/// The requirements that cannot be tested by code, for example because these are
+/// a matter of taste. These have another kind of proof, such as a closed GitHub issue
+const std::set<QString> untestable_requirements{"R2.4"};
 
 /// Where a requirement is tested, as 'filename#Lline'
 std::multimap<QString, QString> find_requirement_tests()
@@ -219,7 +226,7 @@ private slots:
   void requirements_have_valid_proof()
   {
     const QRegularExpression valid(
-      R"(^(https://github\.com/richelbilderbeek/beer_sim/(blob/main/beer_sim_test\.cpp#L\d+|issues/\d+)|\w+\.png)$)"
+      R"(^(https://github\.com/richelbilderbeek/beer_sim/(blob/main/beer_sim_test\.cpp#L\d+|issues/\d+)|(screenshots/)?\w+\.png)$)"
     );
     for (const requirement& r: read_requirements())
     {
@@ -261,7 +268,7 @@ private slots:
     }
   }
 
-  /// Tests R1.2.1: Each requirement that is done is tested by one test, that says so in its documentation
+  /// Tests R1.2.1: Each requirement that is done, and can be tested by code, is tested by one test
   void requirements_are_tested_by_one_test()
   {
     const auto tests = find_requirement_tests();
@@ -270,9 +277,8 @@ private slots:
     {
       ids.insert(r.id);
       if (r.status != "Done") continue;
-      QVERIFY2(tests.count(r.id) == 1, qPrintable(r.id));
-      // If this fails, run 'scripts/update_requirements_proof.py'
-      QVERIFY2(r.proof.contains("/" + tests.find(r.id)->second + ")"), qPrintable(r.id));
+      const std::size_t n_tests{untestable_requirements.count(r.id) ? 0u : 1u};
+      QVERIFY2(tests.count(r.id) == n_tests, qPrintable(r.id));
     }
     for (const auto& test: tests) QVERIFY2(ids.count(test.first) == 1, qPrintable(test.first));
   }
@@ -493,6 +499,20 @@ private slots:
     QVERIFY(read(".github/workflows/check_build.yaml").contains("--fail-under-line 100"));
   }
 
+  /// Tests R5.6: The proof of a requirement that is tested by code is a direct link to its test
+  void requirements_link_to_their_test()
+  {
+    const auto tests = find_requirement_tests();
+    for (const requirement& r: read_requirements())
+    {
+      if (r.status != "Done" || untestable_requirements.count(r.id)) continue;
+      const auto test = tests.find(r.id);
+      QVERIFY2(test != tests.end(), qPrintable(r.id));
+      // If this fails, run 'scripts/update_requirements_proof.py'
+      QVERIFY2(r.proof.contains("/blob/main/" + test->second + ")"), qPrintable(r.id));
+    }
+  }
+
   /// Tests R6.1: The game is cross-platform: it runs on Linux and Windows
   void game_runs_on_linux_and_windows()
   {
@@ -597,6 +617,23 @@ private slots:
   {
     QVERIFY(read("zensical.toml").contains("javascripts/goatcounter.js"));
     QVERIFY(read("docs/javascripts/goatcounter.js").contains("goatcounter.com"));
+  }
+
+  /// Tests R8.5: The 'Screenshots' page shows screenshots of new features in later releases
+  void screenshots_page_shows_new_features()
+  {
+    QVERIFY(read("zensical.toml").contains("{ \"Screenshots\" = \"screenshots.md\" }"));
+    const QString page{read("docs/screenshots.md")};
+    const QStringList versions{find_all(page, R"(^## Version (\d+\.\d+)$)")};
+    QVERIFY(versions.size() > 1);
+    // Each version says what is new and shows it
+    for (const QString& section: page.split("\n## ").mid(1))
+    {
+      QVERIFY2(section.contains("\nNew: "), qPrintable(section));
+      const QStringList pictures{find_all(section, R"(!\[[^\]]+\]\(([^)]+)\))")};
+      QVERIFY2(!pictures.isEmpty(), qPrintable(section));
+      for (const QString& picture: pictures) QVERIFY(!read_bytes("docs/" + picture).isEmpty());
+    }
   }
 };
 
