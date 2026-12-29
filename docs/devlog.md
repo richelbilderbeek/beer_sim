@@ -4,7 +4,7 @@ The posts of [the devlog on itch.io](https://richelbilderbeek.itch.io/beer-sim/d
 
 ## Beer Sim v1.3: a new girl and a new beer
 
-2026-12-29.
+2026-12-29. [This post on itch.io](https://richelbilderbeek.itch.io/beer-sim/devlog/1932861/beer-sim-v13-a-new-girl-and-a-new-beer)
 
 Beer Sim v1.3 is here, and it looks completely different!
 
