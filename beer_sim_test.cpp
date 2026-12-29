@@ -82,7 +82,7 @@ QStringList read_headings()
 
 /// The requirements that cannot be tested by code, for example because these are
 /// a matter of taste. These have another kind of proof, such as a closed GitHub issue
-const std::set<QString> untestable_requirements{"R2.4"};
+const std::set<QString> untestable_requirements{"R2.4", "R4.9"};
 
 /// Where a requirement is tested, as 'filename#Lline'
 std::multimap<QString, QString> find_requirement_tests()

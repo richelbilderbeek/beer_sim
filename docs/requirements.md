@@ -52,6 +52,8 @@ The requirements of these requirements.
 | R4.5 | When the foam has disappeared, the girl says 'Yuck! Beer without foam!' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L442) |
 | R4.6 | The screen has a fixed size of 824 x 818 pixels | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L450) |
 | R4.7 | In the desktop version, the title of the window is 'Beer Simulator' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L458), [2](beer_sim.png) |
+| R4.8 | The image of the girl is AI generated, to prevent copyright issues | To do | [1](https://github.com/richelbilderbeek/beer_sim/issues/7) |
+| R4.9 | The image of the girl shows a stereotypical pretty and young adult Oktoberfest girl, as this is part of the joke of the game | Done | [1](beer_sim.png) |
 
 ## 5. Technical
 
