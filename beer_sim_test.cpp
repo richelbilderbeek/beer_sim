@@ -662,6 +662,18 @@ private slots:
       for (const QString& picture: pictures) QVERIFY(!read_bytes("docs/" + picture).isEmpty());
     }
   }
+
+  /// Tests R8.6: The website matches the theme of the game and uses in-game sprites
+  void website_uses_in_game_sprites()
+  {
+    QVERIFY(read("zensical.toml").contains("\"stylesheets/beer_sim.css\""));
+    const QString style{read("docs/stylesheets/beer_sim.css")};
+    for (const QString sprite: { "girl.png", "beer_with_foam.png", "beer_no_foam.png" })
+    {
+      QVERIFY2(style.contains("../sprites/" + sprite), qPrintable(sprite));
+      QVERIFY2(read_bytes("docs/sprites/" + sprite) == read_bytes(sprite), qPrintable(sprite));
+    }
+  }
 };
 
 QTEST_MAIN(beer_sim_test)

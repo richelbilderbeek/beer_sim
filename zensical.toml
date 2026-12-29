@@ -9,6 +9,11 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# The theme of the website matches the theme of the game
+extra_css = [
+  "stylesheets/beer_sim.css",
+]
+
 nav = [
   { "Start" = "README.md"},
   "play.md",
@@ -20,7 +25,7 @@ nav = [
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "orange"
+palette.primary = "custom"
 
 favicon = "beer_with_foam.png"
 logo = "beer_with_foam.png"

@@ -6,11 +6,14 @@ to prevent copyright issues.
 
 ## Version 1.3
 
-New: the images of the girl and the beer are AI generated.
+New: the images of the girl and the beer are AI generated,
+and the website matches the theme of the game.
 
 ![Beer Sim, a beer with foam](screenshots/with_foam.png)
 
 ![Beer Sim, a beer without foam](screenshots/without_foam.png)
+
+![The website of Beer Sim](screenshots/website.png)
 
 ## Version 1.2
 

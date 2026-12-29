@@ -1,0 +1,84 @@
+/* The theme of the website matches the theme of the game:
+   the colors of the dirndl of the girl, with the sprites of the game */
+
+:root {
+  --md-primary-fg-color: #17462f;
+  --md-primary-fg-color--light: #22694a;
+  --md-primary-fg-color--dark: #0c2a1c;
+  --md-primary-bg-color: #fff;
+  --md-accent-fg-color: #d62433;
+}
+
+/* The header is the bodice, with the red ribbon below it */
+.md-header {
+  background-color: var(--md-primary-fg-color);
+  color: #fff;
+  border-bottom: 0.2rem solid #d62433;
+}
+
+.md-footer {
+  background-color: #17462f;
+}
+
+.md-footer-meta {
+  background-color: #0c2a1c;
+}
+
+/* The page title has a beer. Hover over it and the foam is gone */
+.md-typeset h1 {
+  color: #17462f;
+  min-height: 2.9rem;
+  padding: 0.6rem 0 0 2.1rem;
+  background: url("../sprites/beer_with_foam.png") no-repeat 0 0 / auto 2.8rem;
+}
+
+.md-typeset h1:hover {
+  background-image: url("../sprites/beer_no_foam.png");
+}
+
+.md-typeset h2 {
+  color: #b3121f;
+  border-bottom: 0.1rem solid #f5b81d;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button) {
+  color: #b3121f;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button):hover {
+  color: #22694a;
+}
+
+/* Lists have beers as bullets */
+.md-typeset ul:not([class]) > li {
+  list-style: none;
+  position: relative;
+}
+
+.md-typeset ul:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 0.1em;
+  width: 0.6rem;
+  height: 1.2em;
+  background: url("../sprites/beer_with_foam.png") no-repeat center / contain;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #17462f;
+  color: #fff;
+}
+
+/* The girl with her beer, below each page. She is 800 x 800 pixels in the game,
+   with the beer at (569, 235). Here, all is 4 times smaller */
+.md-content__inner::after {
+  content: "";
+  display: block;
+  width: 200px;
+  height: 200px;
+  margin: 2rem auto 0;
+  background:
+    url("../sprites/beer_with_foam.png") no-repeat 142.25px 58.75px / 14.25px 28.5px,
+    url("../sprites/girl.png") no-repeat 0 0 / 200px 200px;
+}
