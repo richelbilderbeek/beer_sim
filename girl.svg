@@ -68,8 +68,8 @@
 <!-- Arm that holds the beer, and the handle of the beer glass -->
 <path d="M466 322C478 350 488 372 504 394 514 408 532 408 542 394 556 372 566 344 570 322L538 306C534 324 528 338 520 350 512 336 506 322 502 306Z" fill="url(#skin)" stroke="#c98662" stroke-width="2.5" stroke-linejoin="round"/>
 <use href="#sleeve" transform="translate(772 0) scale(-1 1)"/>
-<path d="M574 256H556C540 256 540 266 540 276V316C540 328 546 334 558 334H574" fill="none" stroke="#222" stroke-width="13" stroke-linejoin="round"/>
-<path d="M574 256H556C540 256 540 266 540 276V316C540 328 546 334 558 334H574" fill="none" stroke="#fff6c8" stroke-width="8" stroke-linejoin="round"/>
+<path d="M574 256H556C540 256 540 266 540 276V316C540 328 546 334 558 334H574" fill="none" stroke="#8a5a12" stroke-width="13" stroke-linejoin="round"/>
+<path d="M574 256H556C540 256 540 266 540 276V316C540 328 546 334 558 334H574" fill="none" stroke="#fffaf0" stroke-width="8.600" stroke-linejoin="round"/>
 <g fill="url(#skin)" stroke="#c98662" stroke-width="2.5"><path d="M530 268C522 280 520 306 536 324 548 332 562 330 566 322V276C560 264 540 260 530 268Z"/>
 <rect x="531" y="266" width="33" height="16" rx="8"/><rect x="529" y="280" width="36" height="16" rx="8"/><rect x="530" y="294" width="35" height="16" rx="8"/><rect x="533" y="308" width="31" height="15" rx="7.5"/>
 <path d="M528 288C520 272 524 254 536 246 546 242 550 252 545 260 541 268 541 276 540 284Z"/></g>

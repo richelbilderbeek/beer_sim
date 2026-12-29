@@ -1,12 +1,12 @@
 # Screenshots
 
 Screenshots of the new features of each version, newest first.
-The screenshots of older versions are remade with the current image of the girl,
+The screenshots of older versions are remade with the current images,
 to prevent copyright issues.
 
 ## Version 1.3
 
-New: the image of the girl is AI generated.
+New: the images of the girl and the beer are AI generated.
 
 ![Beer Sim, a beer with foam](screenshots/with_foam.png)
 
