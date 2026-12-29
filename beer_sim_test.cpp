@@ -1,10 +1,149 @@
 // Tests for Beer Sim
 #include <QtTest>
 
+#include <algorithm>
+#include <map>
+#include <set>
+#include <stdexcept>
+
+#include <QDir>
+#include <QElapsedTimer>
+#include <QFile>
 #include <QLabel>
+#include <QRegularExpression>
 #include <QTimerEvent>
 
 #include "game_dialog.h"
+
+namespace {
+
+const QString foam_text{"Yummie!\nBeer with foam!"};
+const QString no_foam_text{"Yuck! Beer\nwithout foam!"};
+
+/// Read a file in the repository, found from the current folder
+QString read(const QString& filename)
+{
+  QDir folder{QDir::current()};
+  while (!folder.exists("docs/requirements.md"))
+  {
+    if (!folder.cdUp()) throw std::runtime_error("Run in the repository");
+  }
+  QFile file{folder.filePath(filename)};
+  if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+  {
+    throw std::runtime_error("Cannot read " + filename.toStdString());
+  }
+  return QString::fromUtf8(file.readAll());
+}
+
+/// A row in a table of requirements
+struct requirement
+{
+  QString id;
+  QString text;
+  QString status;
+  QString proof;
+};
+
+QList<requirement> read_requirements()
+{
+  QList<requirement> requirements;
+  const QRegularExpression row(R"(^\| (R\d\S*) \| (.*) \| ([^|]*) \| ([^|]*) \|$)");
+  for (const QString& line: read("docs/requirements.md").split('\n'))
+  {
+    const auto match = row.match(line);
+    if (match.hasMatch())
+    {
+      requirements.push_back(
+        {match.captured(1), match.captured(2), match.captured(3), match.captured(4)}
+      );
+    }
+  }
+  return requirements;
+}
+
+/// All first captures of a regular expression in a text
+QStringList find_all(const QString& text, const QString& pattern)
+{
+  QStringList found;
+  const QRegularExpression regex(pattern, QRegularExpression::MultilineOption);
+  for (const auto& match: regex.globalMatch(text)) found << match.captured(1);
+  return found;
+}
+
+/// The section headings, without '## '
+QStringList read_headings()
+{
+  return find_all(read("docs/requirements.md"), "^## (.*)$");
+}
+
+/// Where a requirement is tested, as 'filename#Lline'
+std::multimap<QString, QString> find_requirement_tests()
+{
+  std::multimap<QString, QString> tests;
+  const QRegularExpression documentation(R"(^ */// Tests (R[\d.]*\d): )");
+  const QStringList lines{read("beer_sim_test.cpp").split('\n')};
+  for (int i = 0; i != lines.size(); ++i)
+  {
+    const auto match = documentation.match(lines[i]);
+    if (match.hasMatch())
+    {
+      tests.insert({match.captured(1), "beer_sim_test.cpp#L" + QString::number(i + 1)});
+    }
+  }
+  return tests;
+}
+
+QString get_text(const game_dialog& d)
+{
+  return d.findChild<QLabel*>("label_text")->text();
+}
+
+QImage get_picture(const game_dialog& d, const QString& label_name)
+{
+  return d.findChild<QLabel*>(label_name)->pixmap().toImage();
+}
+
+/// The picture as the game shows it
+QImage load_picture(const QString& filename)
+{
+  return QPixmap(":/" + filename).toImage();
+}
+
+void click(game_dialog& d) { QTest::mouseClick(&d, Qt::LeftButton); }
+
+/// Let one second pass in the game
+void pass_second(game_dialog& d)
+{
+  QTimerEvent e(0);
+  QCoreApplication::sendEvent(&d, &e);
+}
+
+/// Let time pass until the foam is gone. Returns the number of seconds
+int lose_foam(game_dialog& d)
+{
+  int n_seconds{0};
+  while (get_text(d) != no_foam_text && n_seconds != 10000)
+  {
+    pass_second(d);
+    ++n_seconds;
+  }
+  return n_seconds;
+}
+
+/// Counts the timer events of an object
+class timer_counter : public QObject
+{
+public:
+  int m_n_events{0};
+  bool eventFilter(QObject *, QEvent * event) override
+  {
+    if (event->type() == QEvent::Timer) ++m_n_events;
+    return false;
+  }
+};
+
+} // namespace
 
 class beer_sim_test : public QObject
 {
@@ -48,6 +187,416 @@ private slots:
       QCoreApplication::sendEvent(&d, &e);
     }
     QCOMPARE(text->text(), QString("Yuck! Beer\nwithout foam!"));
+  }
+
+  /// Tests R1.1: All requirements are kept in `docs/requirements.md`, in a table for each section
+  void requirements_are_in_a_table_per_section()
+  {
+    QVERIFY(!read_requirements().isEmpty());
+    const QStringList tables{find_all(read("docs/requirements.md"), R"(^(\| ID \|.*)$)")};
+    QCOMPARE(tables.size(), read_headings().size());
+  }
+
+  /// Tests R1.1.1: A table of requirements has the columns 'ID' (such as `R1.1`), 'Requirement' (its text), 'Status' and 'Proof'
+  void requirements_tables_have_the_same_columns()
+  {
+    for (const QString& header: find_all(read("docs/requirements.md"), R"(^(\| ID \|.*)$)"))
+    {
+      QCOMPARE(header, QString("| ID | Requirement | Status | Proof |"));
+    }
+  }
+
+  /// Tests R1.1.2: The status of a requirement is 'Done' or 'To do'
+  void requirements_have_a_valid_status()
+  {
+    for (const requirement& r: read_requirements())
+    {
+      QVERIFY2(r.status == "Done" || r.status == "To do", qPrintable(r.id));
+    }
+  }
+
+  /// Tests R1.1.3: The proof is a test, a screenshot or a GitHub issue
+  void requirements_have_valid_proof()
+  {
+    const QRegularExpression valid(
+      R"(^(https://github\.com/richelbilderbeek/beer_sim/(blob/main/beer_sim_test\.cpp#L\d+|issues/\d+)|\w+\.png)$)"
+    );
+    for (const requirement& r: read_requirements())
+    {
+      const QStringList links{find_all(r.proof, R"(\[\d+\]\(([^)]*)\))")};
+      QVERIFY2(!links.isEmpty(), qPrintable(r.id));
+      for (const QString& link: links) QVERIFY2(valid.match(link).hasMatch(), qPrintable(r.id));
+    }
+  }
+
+  /// Tests R1.1.4: The pieces of proof are numbered, e.g. '1, 2, 3'
+  void requirements_proof_is_numbered()
+  {
+    for (const requirement& r: read_requirements())
+    {
+      const QStringList numbers{find_all(r.proof, R"(\[([^\]]*)\])")};
+      for (int i = 0; i != numbers.size(); ++i)
+      {
+        QVERIFY2(numbers[i] == QString::number(i + 1), qPrintable(r.id));
+      }
+    }
+  }
+
+  /// Tests R1.1.5: The proof for a requirement with the 'To do' status always links to a GitHub issue
+  void requirements_to_do_have_an_issue()
+  {
+    for (const requirement& r: read_requirements())
+    {
+      QVERIFY2(r.status == "Done" || r.proof.contains("/issues/"), qPrintable(r.id));
+    }
+  }
+
+  /// Tests R1.2: Each requirement has a number, `Ra.b` or `Ra.b.c`
+  void requirements_have_a_number()
+  {
+    const QRegularExpression number(R"(^R\d+\.\d+(\.\d+)?$)");
+    for (const requirement& r: read_requirements())
+    {
+      QVERIFY2(number.match(r.id).hasMatch(), qPrintable(r.id));
+    }
+  }
+
+  /// Tests R1.2.1: Each requirement that is done is tested by one test, that says so in its documentation
+  void requirements_are_tested_by_one_test()
+  {
+    const auto tests = find_requirement_tests();
+    std::set<QString> ids;
+    for (const requirement& r: read_requirements())
+    {
+      ids.insert(r.id);
+      if (r.status != "Done") continue;
+      QVERIFY2(tests.count(r.id) == 1, qPrintable(r.id));
+      // If this fails, run 'scripts/update_requirements_proof.py'
+      QVERIFY2(r.proof.contains("/" + tests.find(r.id)->second + ")"), qPrintable(r.id));
+    }
+    for (const auto& test: tests) QVERIFY2(ids.count(test.first) == 1, qPrintable(test.first));
+  }
+
+  /// Tests R1.3: The sections, requirements and their parts are numbered successively
+  void requirements_are_numbered_successively()
+  {
+    int section{0};
+    int place{0};
+    int part{0};
+    for (const QString& line: read("docs/requirements.md").split('\n'))
+    {
+      if (line.startsWith("## "))
+      {
+        ++section;
+        place = 0;
+        QVERIFY2(line.startsWith(QString("## %1. ").arg(section)), qPrintable(line));
+      }
+      const QStringList ids{find_all(line, R"(^\| (R\d\S*) \|)")};
+      if (ids.isEmpty()) continue;
+      const bool is_part{ids[0].count('.') == 2};
+      part = is_part ? part + 1 : 0;
+      if (!is_part) ++place;
+      QString expected{QString("R%1.%2").arg(section).arg(place)};
+      if (is_part) expected += QString(".%1").arg(part);
+      QCOMPARE(ids[0], expected);
+    }
+  }
+
+  /// Tests R1.4: When a requirement mentions another section, it links to that section
+  void requirements_link_to_other_sections()
+  {
+    QStringList anchors;
+    for (const QString& heading: read_headings())
+    {
+      anchors << heading.toLower().remove(QRegularExpression("[^a-z0-9 ]")).replace(' ', '-');
+    }
+    // The names of sections, with the number of that section
+    const std::map<QString, QString> names{{"the screen", "R4."}, {"the website", "R8."}};
+    for (const requirement& r: read_requirements())
+    {
+      for (const QString& anchor: find_all(r.text, R"(\]\(#([^)]*)\))"))
+      {
+        QVERIFY2(anchors.contains(anchor), qPrintable(r.id + ": " + anchor));
+      }
+      QString without_links{r.text.toLower()};
+      without_links.remove(QRegularExpression(R"(\[[^\]]*\]\(#[^)]*\))"));
+      for (const auto& name: names)
+      {
+        if (r.id.startsWith(name.second)) continue;
+        QVERIFY2(!without_links.contains(name.first), qPrintable(r.id + ": " + name.first));
+      }
+    }
+  }
+
+  /// Tests R2.1: Beer Sim is a beer simulator game
+  void game_is_a_beer_simulator()
+  {
+    QVERIFY(read("docs/README.md").contains("Beer Sim is a beer simulator game"));
+  }
+
+  /// Tests R2.2: The goal of the player is to have a beer with foam: beer with foam is yummie, beer without foam is yuck
+  void goal_is_beer_with_foam()
+  {
+    game_dialog d;
+    click(d);
+    QVERIFY(get_text(d).startsWith("Yummie"));
+    lose_foam(d);
+    QVERIFY(get_text(d).startsWith("Yuck"));
+  }
+
+  /// Tests R2.3: A click anywhere in the game gives the beer a fresh head of foam
+  void click_anywhere_gives_foam()
+  {
+    game_dialog d;
+    for (const QPoint& p: { QPoint(1, 1), QPoint(822, 816), QPoint(600, 300), QPoint(600, 100) })
+    {
+      lose_foam(d);
+      QTest::mouseClick(&d, Qt::LeftButton, {}, p);
+      QCOMPARE(get_text(d), foam_text);
+    }
+  }
+
+  /// Tests R3.1: The game starts with a beer with foam
+  void game_starts_with_foam()
+  {
+    const game_dialog d;
+    QCOMPARE(get_picture(d, "label_beer"), load_picture("beer_with_foam.png"));
+  }
+
+  /// Tests R3.2: Each second, the foam has a chance of 1 in 10 to disappear
+  void foam_disappears_with_a_chance_of_one_in_ten()
+  {
+    game_dialog d;
+    int n_seconds{0};
+    const int n_beers{2000};
+    for (int i = 0; i != n_beers; ++i)
+    {
+      click(d);
+      n_seconds += lose_foam(d);
+    }
+    const double chance{static_cast<double>(n_beers) / n_seconds};
+    QVERIFY2(chance > 0.08 && chance < 0.12, qPrintable(QString::number(chance)));
+  }
+
+  /// Tests R3.3: Time passes in the game in steps of one second
+  void time_passes_in_steps_of_one_second()
+  {
+    timer_counter counter;
+    QElapsedTimer stopwatch;
+    stopwatch.start();
+    game_dialog d;
+    d.installEventFilter(&counter);
+    QTRY_COMPARE_WITH_TIMEOUT(counter.m_n_events, 1, 5000);
+    QVERIFY(stopwatch.elapsed() >= 900);
+  }
+
+  /// Tests R3.4: A beer without foam stays without foam
+  void beer_without_foam_stays_without_foam()
+  {
+    game_dialog d;
+    lose_foam(d);
+    for (int i = 0; i != 100; ++i) pass_second(d);
+    QCOMPARE(get_text(d), no_foam_text);
+  }
+
+  /// Tests R4.1: The screen shows a girl that holds a beer
+  void screen_shows_girl_with_beer()
+  {
+    game_dialog d;
+    QCOMPARE(get_picture(d, "label_girl"), load_picture("girl.png"));
+    const QRect girl{d.findChild<QLabel*>("label_girl")->geometry()};
+    QVERIFY(girl.contains(d.findChild<QLabel*>("label_beer")->geometry()));
+  }
+
+  /// Tests R4.2: The beer looks different with and without foam
+  void beer_looks_different_without_foam()
+  {
+    game_dialog d;
+    click(d);
+    const QImage foam{get_picture(d, "label_beer")};
+    lose_foam(d);
+    QVERIFY(get_picture(d, "label_beer") != foam);
+  }
+
+  /// Tests R4.3: At the start of the game, the girl says 'Make me happy!'
+  void girl_asks_to_be_made_happy()
+  {
+    const game_dialog d;
+    QVERIFY(get_text(d).contains("Make me happy!"));
+  }
+
+  /// Tests R4.4: After a click, the girl says 'Yummie! Beer with foam!'
+  void girl_likes_beer_with_foam()
+  {
+    game_dialog d;
+    click(d);
+    QCOMPARE(get_text(d), foam_text);
+  }
+
+  /// Tests R4.5: When the foam has disappeared, the girl says 'Yuck! Beer without foam!'
+  void girl_dislikes_beer_without_foam()
+  {
+    game_dialog d;
+    lose_foam(d);
+    QCOMPARE(get_text(d), no_foam_text);
+  }
+
+  /// Tests R4.6: The screen has a fixed size of 824 x 818 pixels
+  void screen_has_a_fixed_size()
+  {
+    const game_dialog d;
+    QCOMPARE(d.minimumSize(), QSize(824, 818));
+    QCOMPARE(d.maximumSize(), QSize(824, 818));
+  }
+
+  /// Tests R4.7: In the desktop version, the title of the window is 'Beer Simulator'
+  void window_has_a_title()
+  {
+    const game_dialog d;
+    QCOMPARE(d.windowTitle(), QString("Beer Simulator"));
+  }
+
+  /// Tests R5.1: The code is at <https://github.com/richelbilderbeek/beer_sim>
+  void code_is_on_github()
+  {
+    QVERIFY(read("zensical.toml").contains("repo_url = \"https://github.com/richelbilderbeek/beer_sim\""));
+  }
+
+  /// Tests R5.2: Written in C++17
+  void code_is_cpp17()
+  {
+    QCOMPARE(__cplusplus / 100, 2017L);
+  }
+
+  /// Tests R5.3: The game uses Qt 6
+  void game_uses_qt6()
+  {
+    QCOMPARE(QT_VERSION_MAJOR, 6);
+    QVERIFY(read("beer_sim.pro").contains("lessThan(QT_MAJOR_VERSION, 6): error"));
+  }
+
+  /// Tests R5.4: The game is free software, with the GPL 3.0 license
+  void license_is_gpl3()
+  {
+    QVERIFY(read("LICENSE").contains("GNU GENERAL PUBLIC LICENSE"));
+    QVERIFY(read("LICENSE").contains("Version 3"));
+  }
+
+  /// Tests R5.5: Beer Sim has a 100% code coverage
+  void code_coverage_is_complete()
+  {
+    // No line of the code is excluded from being measured
+    for (const QString filename: { "main.cpp", "game_dialog.cpp", "game_dialog.h" })
+    {
+      QVERIFY2(!read(filename).contains("_EXCL_"), qPrintable(filename));
+    }
+    QVERIFY(read(".github/workflows/check_build.yaml").contains("--fail-under-line 100"));
+  }
+
+  /// Tests R6.1: The game is cross-platform: it runs on Linux and Windows
+  void game_runs_on_linux_and_windows()
+  {
+    QVERIFY(read(".github/workflows/build_game.yaml").contains("build_desktop:"));
+    QVERIFY(read(".github/workflows/build_game.yaml").contains("build_windows:"));
+  }
+
+  /// Tests R6.2: The Windows version can be downloaded and runs without installing Qt
+  void windows_version_is_self_contained()
+  {
+    QVERIFY(read("docs/README.md").contains("beer_sim_windows.zip"));
+    QVERIFY(read(".github/workflows/build_game.yaml").contains("keep running without Qt being installed"));
+  }
+
+  /// Tests R6.3: The game can be played in a web browser
+  void game_can_be_played_in_a_browser()
+  {
+    QVERIFY(read(".github/workflows/build_game.yaml").contains("build_wasm:"));
+    QVERIFY(read("docs/play.md").contains("<iframe src=\"game/beer_sim.html\""));
+  }
+
+  /// Tests R6.4: The game can be played on itch.io
+  void game_is_on_itch()
+  {
+    QVERIFY(read("docs/README.md").contains("https://richelbilderbeek.itch.io/beer-sim"));
+  }
+
+  /// Tests R6.5: Every change to the game is uploaded to itch.io automatically
+  void game_is_uploaded_to_itch()
+  {
+    QVERIFY(read(".github/workflows/release_itch.yaml").contains("workflow_run:"));
+    QVERIFY(read(".github/workflows/release_itch.yaml").contains("butler push"));
+  }
+
+  /// Tests R7.1: A CI script checks that the game builds and that its tests pass
+  void ci_builds_and_tests()
+  {
+    QVERIFY(read(".github/workflows/check_build.yaml").contains("qmake6 beer_sim.pro"));
+    QVERIFY(read(".github/workflows/check_build.yaml").contains("./beer_sim_test"));
+  }
+
+  /// Tests R7.2: A CI script checks that the code coverage is 100%
+  void ci_checks_coverage()
+  {
+    QVERIFY(read(".github/workflows/check_build.yaml").contains("Measure code coverage, fail if below 100%"));
+  }
+
+  /// Tests R7.3: A CI script checks that the desktop versions start and keep running
+  void ci_starts_the_desktop_versions()
+  {
+    QCOMPARE(read(".github/workflows/build_game.yaml").count("The game must start and keep running"), 2);
+  }
+
+  /// Tests R7.4: A CI script checks that the browser version works, by playing it in a browser
+  void ci_plays_the_browser_version()
+  {
+    QVERIFY(read(".github/workflows/build_game.yaml").contains("python scripts/test_play_page.py"));
+  }
+
+  /// Tests R7.5: A CI script checks the style of all Markdown files
+  void ci_checks_markdown()
+  {
+    QVERIFY(read(".github/workflows/check_markdown.yaml").contains("markdownlint"));
+  }
+
+  /// Tests R7.6: A CI script checks the spelling of all Markdown files
+  void ci_checks_spelling()
+  {
+    QVERIFY(read(".github/workflows/check_spelling.yaml").contains("pyspelling"));
+  }
+
+  /// Tests R7.7: A CI script checks for broken links
+  void ci_checks_links()
+  {
+    QVERIFY(read(".github/workflows/check_links.yaml").contains("link-check"));
+  }
+
+  /// Tests R8.1: There is a Zensical website about the game, that is updated by a CI script
+  void website_is_updated_by_ci()
+  {
+    QVERIFY(read(".github/workflows/create_zensical_website.yaml").contains("zensical build"));
+    QVERIFY(read(".github/workflows/create_zensical_website.yaml").contains("actions/deploy-pages"));
+  }
+
+  /// Tests R8.2: The 'Play' page has the game, playable in the browser
+  void play_page_has_the_game()
+  {
+    QVERIFY(read("zensical.toml").contains("\"play.md\""));
+    QVERIFY(read("docs/play.md").contains("<iframe"));
+  }
+
+  /// Tests R8.3: The 'Devlog' page has the posts of the devlog on itch.io, newest first
+  void devlog_is_newest_first()
+  {
+    const QStringList dates{find_all(read("docs/devlog.md"), R"(^(\d{4}-\d{2}-\d{2})\. )")};
+    QVERIFY(!dates.isEmpty());
+    QVERIFY(std::is_sorted(dates.rbegin(), dates.rend()));
+  }
+
+  /// Tests R8.4: The visitors of each page are counted with GoatCounter, without using cookies
+  void visitors_are_counted()
+  {
+    QVERIFY(read("zensical.toml").contains("javascripts/goatcounter.js"));
+    QVERIFY(read("docs/javascripts/goatcounter.js").contains("goatcounter.com"));
   }
 };
 
