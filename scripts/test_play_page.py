@@ -19,6 +19,9 @@ BEER_LABEL = (578, 241, 61, 121)  # x, y, width, height, see game_dialog.ui
 START_TIMEOUT_SECS = 60
 # The foam disappears with a chance of 1 in 10 per second
 FOAM_TIMEOUT_SECS = 120
+# After a click, the foam can be gone before it is seen: click again then.
+# The chance that this happens each time is 1 in 100000
+MAX_CLICKS = 5
 MAX_DIFF = 6  # Average difference per color channel, from 0 to 255
 MAX_OFFSET = 2  # Pixels, as a screenshot of an element can be a bit bigger
 
@@ -81,6 +84,18 @@ def main():
             return (find_offset(shot, with_foam, box)[0],
                     find_offset(shot, no_foam, box)[0])
 
+        def click_to_get_foam():
+            # Foam and no foam differ too little for a fixed limit:
+            # the state of the beer is the image it resembles most
+            for _ in range(MAX_CLICKS):
+                frame.click(position={"x": 100, "y": 100})
+                time.sleep(1)
+                foam_diff, no_foam_diff = beer_state()
+                if foam_diff < no_foam_diff:
+                    return
+                print("No foam seen after a click")
+            raise AssertionError("Clicking gave no foam")
+
         print("Waiting for the game to show up")
         deadline = time.time() + START_TIMEOUT_SECS
         girl_diff = 255.0
@@ -98,25 +113,18 @@ def main():
         assert min(foam_diff, no_foam_diff) <= MAX_DIFF, "Beer not recognized"
 
         print("Clicking to get foam")
-        # Foam and no foam differ too little for a fixed limit:
-        # the state of the beer is the image it resembles most
-        frame.click(position={"x": 100, "y": 100})
-        time.sleep(1)
-        foam_diff, no_foam_diff = beer_state()
-        assert foam_diff < no_foam_diff, "Click gave no foam"
+        click_to_get_foam()
 
         print("Waiting for the foam to disappear")
         deadline = time.time() + FOAM_TIMEOUT_SECS
+        foam_diff, no_foam_diff = beer_state()
         while time.time() < deadline and no_foam_diff > foam_diff:
             time.sleep(1)
             foam_diff, no_foam_diff = beer_state()
         assert no_foam_diff < foam_diff, "Foam stayed"
 
         print("Clicking to get foam again")
-        frame.click(position={"x": 100, "y": 100})
-        time.sleep(1)
-        foam_diff, no_foam_diff = beer_state()
-        assert foam_diff < no_foam_diff, "Click gave no foam"
+        click_to_get_foam()
         assert not errors, errors
         browser.close()
     print("OK: the game can be played")
