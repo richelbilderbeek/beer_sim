@@ -7,8 +7,15 @@ and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games
 
 
 - [Play in your browser](play.md) or at [itch.io](https://richelbilderbeek.itch.io/beer-sim)
-- Videos: [YouTube](https://youtu.be/-GcckR59XuQ) [(.ogv)](http://richelbilderbeek.nl/beer_sim.ogv)
 - [Download the Windows version](https://richelbilderbeek.github.io/beer_sim/beer_sim_windows.zip): unzip it and run `beer_sim.exe`
+
+## Video
+
+<!-- markdownlint-disable MD033 --><!-- Need HTML here -->
+
+<video src="videos/beer_sim.mp4" poster="videos/beer_sim.jpg" controls preload="none" style="width: 100%" title="Beer Sim"></video>
+
+<!-- markdownlint-enable MD033 -->
 
 ## Links
 
