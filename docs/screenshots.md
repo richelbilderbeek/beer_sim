@@ -4,7 +4,7 @@ Screenshots of the new features of each version, newest first.
 The screenshots of older versions are remade with the current image of the girl,
 to prevent copyright issues.
 
-## Next version
+## Version 1.3
 
 New: the image of the girl is AI generated.
 

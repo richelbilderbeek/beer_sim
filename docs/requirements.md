@@ -40,62 +40,63 @@ The requirements of these requirements.
 | R3.2 | The foam does not last forever: each second, it has a chance of 1 in 10 to disappear | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L372) |
 | R3.3 | Time passes in the game in steps of one second | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L387) |
 | R3.4 | A beer without foam stays without foam, until the player clicks | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L399) |
+| R3.5 | The image of the beer with or without foam differs by one line. It is part of the fun that this is such a minimal change | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L408), [2](screenshots/with_foam.png), [3](screenshots/without_foam.png) |
 
 ## 4. Screen
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R4.1 | The screen shows a girl that holds a beer | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L408), [2](beer_sim.png) |
-| R4.2 | The beer looks different with and without foam | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L417) |
-| R4.3 | At the start of the game, the girl says 'Make me happy!' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L427), [2](beer_sim.png) |
-| R4.4 | After a click, the girl says 'Yummie! Beer with foam!' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L434) |
-| R4.5 | When the foam has disappeared, the girl says 'Yuck! Beer without foam!' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L442) |
-| R4.6 | The screen has a fixed size of 824 x 818 pixels | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L450) |
-| R4.7 | In the desktop version, the title of the window is 'Beer Simulator' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L458) |
-| R4.8 | The image of the girl is AI generated, to prevent copyright issues | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L465), [2](https://github.com/richelbilderbeek/beer_sim/issues/7), [3](beer_sim.png) |
+| R4.1 | The screen shows a girl that holds a beer | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L427), [2](beer_sim.png) |
+| R4.2 | The beer looks different with and without foam | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L436) |
+| R4.3 | At the start of the game, the girl says 'Make me happy!' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L446), [2](beer_sim.png) |
+| R4.4 | After a click, the girl says 'Yummie! Beer with foam!' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L453) |
+| R4.5 | When the foam has disappeared, the girl says 'Yuck! Beer without foam!' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L461) |
+| R4.6 | The screen has a fixed size of 824 x 818 pixels | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L469) |
+| R4.7 | In the desktop version, the title of the window is 'Beer Simulator' | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L477) |
+| R4.8 | The image of the girl is AI generated, to prevent copyright issues | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L484), [2](https://github.com/richelbilderbeek/beer_sim/issues/7), [3](beer_sim.png) |
 | R4.9 | The image of the girl shows a stereotypical pretty and young adult Oktoberfest girl, as this is part of the joke of the game | Done | [1](beer_sim.png) |
 
 ## 5. Technical
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R5.1 | The code is at <https://github.com/richelbilderbeek/beer_sim> | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L473) |
-| R5.2 | Written in C++17 | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L479) |
-| R5.3 | The game uses Qt 6 | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L485) |
-| R5.4 | The game is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L492) |
-| R5.5 | Beer Sim has a 100% code coverage | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L499) |
-| R5.6 | Each requirement that can be tested by code, must be tested by code. Such requirements provide proof by a direct link to the test with which the requirement is tested | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L510) |
+| R5.1 | The code is at <https://github.com/richelbilderbeek/beer_sim> | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L492) |
+| R5.2 | Written in C++17 | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L498) |
+| R5.3 | The game uses Qt 6 | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L504) |
+| R5.4 | The game is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L511) |
+| R5.5 | Beer Sim has a 100% code coverage | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L518) |
+| R5.6 | Each requirement that can be tested by code, must be tested by code. Such requirements provide proof by a direct link to the test with which the requirement is tested | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L529) |
 
 ## 6. Platforms and release
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R6.1 | The game is cross-platform: it runs on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L524) |
-| R6.2 | The Windows version can be downloaded and runs without installing Qt | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L531) |
-| R6.3 | The game can be played in a web browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L538) |
-| R6.4 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/beer-sim) | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L545) |
-| R6.5 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L551) |
+| R6.1 | The game is cross-platform: it runs on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L543) |
+| R6.2 | The Windows version can be downloaded and runs without installing Qt | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L550) |
+| R6.3 | The game can be played in a web browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L557) |
+| R6.4 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/beer-sim) | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L564) |
+| R6.5 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L570) |
 
 ## 7. Continuous integration
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R7.1 | A CI script checks that the game builds and that its tests pass | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L558) |
-| R7.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L565) |
-| R7.3 | A CI script checks that the desktop versions start and keep running | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L571) |
-| R7.4 | A CI script checks that the browser version works, by playing it in a browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L577) |
-| R7.5 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L583) |
-| R7.6 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L589) |
-| R7.7 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L595) |
+| R7.1 | A CI script checks that the game builds and that its tests pass | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L577) |
+| R7.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L584) |
+| R7.3 | A CI script checks that the desktop versions start and keep running | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L590) |
+| R7.4 | A CI script checks that the browser version works, by playing it in a browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L596) |
+| R7.5 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L602) |
+| R7.6 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L608) |
+| R7.7 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L614) |
 
 ## 8. Website
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L601) |
-| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L608) |
-| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L615) |
-| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L623) |
-| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L630), [2](screenshots/browser.png) |
+| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L620) |
+| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L627) |
+| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L634) |
+| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L642) |
+| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L649), [2](screenshots/browser.png) |
 
 <!-- markdownlint-enable MD013 -->

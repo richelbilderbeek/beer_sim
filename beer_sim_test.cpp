@@ -405,6 +405,25 @@ private slots:
     QCOMPARE(get_text(d), no_foam_text);
   }
 
+  /// Tests R3.5: The image of the beer with or without foam differs by one line
+  void beer_without_foam_differs_by_one_line()
+  {
+    const QImage foam{load_picture("beer_with_foam.png")};
+    const QImage no_foam{load_picture("beer_no_foam.png")};
+    QCOMPARE(foam.size(), no_foam.size());
+    std::set<int> different_rows;
+    for (int y = 0; y != foam.height(); ++y)
+    {
+      for (int x = 0; x != foam.width(); ++x)
+      {
+        if (foam.pixel(x, y) != no_foam.pixel(x, y)) different_rows.insert(y);
+      }
+    }
+    QVERIFY(!different_rows.empty());
+    // The line is curved, so it is a couple of pixels high
+    QVERIFY(*different_rows.rbegin() - *different_rows.begin() < 6);
+  }
+
   /// Tests R4.1: The screen shows a girl that holds a beer
   void screen_shows_girl_with_beer()
   {
