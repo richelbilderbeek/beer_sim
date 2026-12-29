@@ -96,6 +96,6 @@ The requirements of these requirements.
 | R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L608) |
 | R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L615) |
 | R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L623) |
-| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L630), [2](screenshots/with_foam.png) |
+| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L630), [2](screenshots/browser.png) |
 
 <!-- markdownlint-enable MD013 -->

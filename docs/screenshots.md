@@ -12,6 +12,12 @@ New: the image of the girl is AI generated.
 
 ![Beer Sim, a beer without foam](screenshots/without_foam.png)
 
+## Version 1.2
+
+New: the game [can be played in a browser](play.md).
+
+![Beer Sim, played in a browser](screenshots/browser.png)
+
 ## Version 1.0
 
 New: everything, as this is the first version.
