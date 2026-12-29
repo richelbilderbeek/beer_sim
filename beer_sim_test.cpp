@@ -462,6 +462,14 @@ private slots:
     QCOMPARE(d.windowTitle(), QString("Beer Simulator"));
   }
 
+  /// Tests R4.8: The image of the girl is AI generated
+  void girl_is_ai_generated()
+  {
+    // 'girl.png' is made from this file
+    QVERIFY(read("girl.svg").contains("drawn by the AI Claude for Beer Sim"));
+    QCOMPARE(load_picture("girl.png").size(), QSize(800, 800));
+  }
+
   /// Tests R5.1: The code is at <https://github.com/richelbilderbeek/beer_sim>
   void code_is_on_github()
   {
@@ -624,7 +632,7 @@ private slots:
   {
     QVERIFY(read("zensical.toml").contains("{ \"Screenshots\" = \"screenshots.md\" }"));
     const QString page{read("docs/screenshots.md")};
-    const QStringList versions{find_all(page, R"(^## Version (\d+\.\d+)$)")};
+    const QStringList versions{find_all(page, R"(^## (Next version|Version \d+\.\d+)$)")};
     QVERIFY(versions.size() > 1);
     // Each version says what is new and shows it
     for (const QString& section: page.split("\n## ").mid(1))

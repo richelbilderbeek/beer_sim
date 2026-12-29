@@ -1,19 +1,19 @@
 # Screenshots
 
 Screenshots of the new features of each version, newest first.
+The screenshots of older versions are remade with the current image of the girl,
+to prevent copyright issues.
 
-## Version 1.2
+## Next version
 
-New: the game [can be played in a browser](play.md).
+New: the image of the girl is AI generated.
 
-![Beer Sim, version 1.2, played in a browser](screenshots/browser_1_2.png)
+![Beer Sim, a beer with foam](screenshots/with_foam.png)
 
-![Beer Sim, version 1.2, a beer with foam](screenshots/with_foam_1_2.png)
-
-![Beer Sim, version 1.2, a beer without foam](screenshots/without_foam_1_2.png)
+![Beer Sim, a beer without foam](screenshots/without_foam.png)
 
 ## Version 1.0
 
 New: everything, as this is the first version.
 
-![Beer Sim, version 1.0](beer_sim.png)
+![Beer Sim, the start of the game](screenshots/start.png)
