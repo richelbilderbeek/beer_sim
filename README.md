@@ -6,7 +6,7 @@
 [![check_links](https://github.com/richelbilderbeek/beer_sim/actions/workflows/check_links.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/beer_sim/actions/workflows/check_links.yaml)
 [![Check markdown](https://github.com/richelbilderbeek/beer_sim/actions/workflows/check_markdown.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/beer_sim/actions/workflows/check_markdown.yaml)
 [![Check spelling](https://github.com/richelbilderbeek/beer_sim/actions/workflows/check_spelling.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/beer_sim/actions/workflows/check_spelling.yaml)
-[![codecov](https://codecov.io/gh/richelbilderbeek/beer_sim/graph/badge.svg?branch=main)](https://app.codecov.io/gh/richelbilderbeek/beer_sim/tree/main)
+[![codecov](https://codecov.io/gh/richelbilderbeek/beer_sim/branch/main/graph/badge.svg)](https://app.codecov.io/gh/richelbilderbeek/beer_sim/tree/main)
 [![Create Zensical website](https://github.com/richelbilderbeek/beer_sim/actions/workflows/create_zensical_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/beer_sim/actions/workflows/create_zensical_website.yaml)
 
 <!-- markdownlint-enable MD013 -->

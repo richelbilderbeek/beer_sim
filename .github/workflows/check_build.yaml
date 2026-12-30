@@ -63,8 +63,10 @@ jobs:
           pip install gcovr
           gcovr --root . --exclude '.*_test\.cpp' --exclude '.*moc_.*' --exclude '.*qrc_.*' --exclude '.*ui_.*' --exclude '.*\.moc' --exclude-throw-branches --print-summary --xml coverage.xml --fail-under-line 100 --fail-under-branch 100
 
+      # 'main' and 'develop' are at the same commit and Codecov puts a commit
+      # at only one branch: do not upload for 'develop', so that it is 'main'
       - name: Upload code coverage to Codecov
-        if: always()
+        if: always() && github.ref_name != 'develop'
         uses: codecov/codecov-action@v5
         with:
           files: coverage.xml
