@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@ --buildsystem=qmake6
+
+# There is also a project file for the tests
+override_dh_auto_configure:
+	dh_auto_configure -- beer_sim.pro
+
+override_dh_auto_install:
+	install -D beer_sim debian/beer-sim/usr/games/beer_sim
+	install -D -m 644 debian/beer-sim.desktop debian/beer-sim/usr/share/applications/beer-sim.desktop
+	install -D -m 644 beer_with_foam.svg debian/beer-sim/usr/share/icons/hicolor/scalable/apps/beer-sim.svg

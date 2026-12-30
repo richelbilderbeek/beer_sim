@@ -76,28 +76,30 @@ The requirements of these requirements.
 | R6.3 | The game can be played in a web browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L557) |
 | R6.4 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/beer-sim) | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L564) |
 | R6.5 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L570) |
+| R6.6 | The game can be downloaded as a Debian package, for Debian 13 and Ubuntu 24.04 or newer | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L577) |
 
 ## 7. Continuous integration
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R7.1 | A CI script checks that the game builds and that its tests pass | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L577) |
-| R7.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L584) |
-| R7.3 | A CI script checks that the desktop versions start and keep running | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L590) |
-| R7.4 | A CI script checks that the browser version works, by playing it in a browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L596) |
-| R7.5 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L602) |
-| R7.6 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L608) |
-| R7.7 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L614) |
+| R7.1 | A CI script checks that the game builds and that its tests pass | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L585) |
+| R7.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L592) |
+| R7.3 | A CI script checks that the desktop versions start and keep running | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L598) |
+| R7.4 | A CI script checks that the browser version works, by playing it in a browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L604) |
+| R7.5 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L610) |
+| R7.6 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L616) |
+| R7.7 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L622) |
+| R7.8 | A CI script checks that the Debian package installs, runs and uninstalls on clean Debian and Ubuntu systems | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L628) |
 
 ## 8. Website
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L620) |
-| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L627) |
-| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L634) |
-| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L642) |
-| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L649), [2](screenshots/browser.png) |
-| R8.6 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L666), [2](screenshots/website.png) |
+| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L639) |
+| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L646) |
+| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L653) |
+| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L661) |
+| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L668), [2](screenshots/browser.png) |
+| R8.6 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme | Done | [1](https://github.com/richelbilderbeek/beer_sim/blob/main/beer_sim_test.cpp#L685), [2](screenshots/website.png) |
 
 <!-- markdownlint-enable MD013 -->

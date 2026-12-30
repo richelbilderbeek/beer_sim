@@ -1,0 +1,20 @@
+Source: beer-sim
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), qt6-base-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/beer_sim/
+Vcs-Git: https://github.com/richelbilderbeek/beer_sim.git
+Vcs-Browser: https://github.com/richelbilderbeek/beer_sim
+Rules-Requires-Root: no
+
+Package: beer-sim
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: beer simulator game
+ Beer with foam is yummie, beer without foam is yuck!
+ .
+ Click to give the beer a fresh head of foam, but watch out:
+ the foam does not last forever.

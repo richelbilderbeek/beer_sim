@@ -16,6 +16,8 @@ on:
       - '*.pro'
       - '*.qrc'
       - '*.ui'
+      - '*.svg'
+      - 'debian/**'
       - 'docs/**'
       - zensical.toml
 
@@ -46,6 +48,10 @@ jobs:
           name: beer_sim_windows
           path: beer_sim_windows
       - run: zip -r docs/beer_sim_windows.zip beer_sim_windows
+      - uses: actions/download-artifact@v4
+        with:
+          name: beer_sim_debian
+          path: docs
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x

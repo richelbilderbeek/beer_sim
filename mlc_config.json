@@ -9,6 +9,9 @@
   ],
   "ignorePatterns": [
     {
+      "pattern": "^https://richelbilderbeek.github.io/beer_sim/beer_sim.deb$"
+    },
+    {
       "pattern": "^https://richelbilderbeek.github.io/beer_sim/beer_sim_windows.zip$"
     },
     {

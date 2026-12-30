@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Beer Sim
+GenericName=Beer simulator game
+Comment=Keep the beer foamy!
+Exec=/usr/games/beer_sim
+Icon=beer-sim
+Terminal=false
+Categories=Game;Simulation;
+Keywords=beer;foam;oktoberfest;

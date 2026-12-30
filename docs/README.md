@@ -8,6 +8,8 @@ and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games
 
 - [Play in your browser](play.md) or at [itch.io](https://richelbilderbeek.itch.io/beer-sim)
 - [Download the Windows version](https://richelbilderbeek.github.io/beer_sim/beer_sim_windows.zip): unzip it and run `beer_sim.exe`
+- [Download the Debian package](https://richelbilderbeek.github.io/beer_sim/beer_sim.deb), for Debian 13 and Ubuntu 24.04 or newer:
+  see [how to install it](#install-on-debian-and-ubuntu)
 
 ## Video
 
@@ -18,6 +20,18 @@ and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games
 <!-- markdownlint-enable MD033 -->
 
 This video is also [on YouTube](https://youtu.be/z_YPbifeIDk).
+
+## Install on Debian and Ubuntu
+
+Download and install the package:
+
+```bash
+wget https://richelbilderbeek.github.io/beer_sim/beer_sim.deb
+sudo apt install ./beer_sim.deb
+```
+
+Then start Beer Sim from the menu, or run `beer_sim`.
+To remove it again, run `sudo apt remove beer-sim`.
 
 ## Links
 
