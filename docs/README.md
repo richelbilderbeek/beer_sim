@@ -17,6 +17,8 @@ and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games
 
 <!-- markdownlint-enable MD033 -->
 
+This video is also [on YouTube](https://youtu.be/z_YPbifeIDk).
+
 ## Links
 
 - [Sim Equation](https://github.com/richelbilderbeek/sim_equation): similar equally important simulation
