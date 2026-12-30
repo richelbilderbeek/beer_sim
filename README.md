@@ -25,7 +25,7 @@ make
 To build the Debian package, on Debian or Ubuntu:
 
 ```bash
-sudo apt install debhelper qt6-base-dev
+sudo apt install build-essential debhelper qt6-base-dev
 dpkg-buildpackage --build=binary --no-sign
 ```
 
